@@ -1,0 +1,402 @@
+:root {
+  /* Cakrawala Academic System: Deep Navy + Royal Blue + Gold + Crisp Ivory-Slate */
+  --navy-950: #040D29;
+  --navy-900: #06123A;
+  --navy-800: #0B2A6F;
+  --blue-600: #1E5BD8;
+  --sky-300: #6FBDF2;
+
+  --gold-400: #F2B705;
+  --gold-300: #FFD03B;
+  --gold-100: #FFF6D6;
+
+  --canvas-100: #F4F6FB;
+  --canvas-200: #E6ECF5;
+  --surface-white: #FFFFFF;
+
+  --ink-900: #06123A;
+  --ink-600: #475569;
+  --ink-muted: #64748B;
+
+  /* Semantic Accents */
+  --danger-bg: #FEF2F2;
+  --danger-text: #B91C1C;
+  --danger-border: rgba(239, 68, 68, 0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--ink-900);
+  background-color: var(--surface-white);
+  letter-spacing: 0;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: rgba(242, 183, 5, 0.26);
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+h1, h2 {
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+h3, h4 {
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.font-display {
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.font-readable {
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: -0.01em;
+  line-height: 1.32;
+}
+
+.font-tag {
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+h1 {
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+/* Core Unified Surfaces */
+.surface-dark {
+  background-color: var(--navy-900);
+  color: #FFFFFF;
+}
+
+/* Custom Cakrawala Hero Surface (index.html Hero Only — Preserved Verbatim) */
+.hero-aurora-surface {
+  background-color: #06123A;
+  background: radial-gradient(
+    ellipse 150% 100% at 50% 0%,
+    #06123A 45%,
+    #0B2A6F 60%,
+    #1E5BD8 74%,
+    #6FBDF2 85%,
+    #FFF0C2 92%,
+    #F2B705 100%
+  );
+  color: #FFFFFF;
+}
+
+.surface-cream {
+  background-color: var(--canvas-100);
+  color: var(--ink-900);
+}
+
+.surface-white {
+  background-color: var(--surface-white);
+  color: var(--ink-900);
+}
+
+.surface-lime,
+.surface-accent {
+  background: linear-gradient(135deg, #F2B705 0%, #FFD03B 100%);
+  color: var(--navy-900);
+}
+
+.bento-card {
+  border: 1px solid rgba(6, 18, 58, 0.09);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.24s ease;
+}
+
+.bento-card:hover {
+  border-color: rgba(30, 91, 216, 0.28);
+  box-shadow: 0 20px 40px -24px rgba(6, 18, 58, 0.18);
+  transform: translateY(-2px);
+}
+
+.bento-card-dark {
+  background-color: var(--navy-900);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Focus Ring */
+input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(30, 91, 216, 0.35);
+}
+
+/* Top Marquee Ticker */
+.acadly-ticker-track {
+  display: inline-block;
+  white-space: nowrap;
+  padding-left: 100%;
+  animation: acadly-scroll 30s linear infinite;
+}
+
+.acadly-ticker:hover .acadly-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes acadly-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Mobile Full-Screen Nav Reveal */
+#fullscreenNav:not(.hidden) {
+  animation: navOverlayIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes navOverlayIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero Auto-Slide Image Showcase */
+.hero-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background-color: var(--navy-800);
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  transition: transform 5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hero-slide.is-prev {
+  opacity: 1;
+  z-index: 2;
+}
+
+.hero-slide.is-prev img,
+.hero-slide.is-active img {
+  transform: scale(1);
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  z-index: 3;
+}
+
+.hero-caption-swap {
+  animation: heroCaptionUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes heroCaptionUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cross-Document & JS Page Transitions */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: pageFadeOut 0.22s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: pageFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pageFadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#pageTransitionBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #F2B705 0%, #6FBDF2 55%, #1E5BD8 100%);
+  z-index: 9999;
+  pointer-events: none;
+  transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+main {
+  animation: pageFadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+body.is-page-leaving main {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* Responsive Section Rhythm (Mobile-First -> Tablet -> Desktop/PC) */
+.section-band {
+  width: 100%;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  scroll-margin-top: 64px;
+}
+
+.section-hero {
+  width: 100%;
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 2.5rem;
+  padding-bottom: 5.5rem;
+  scroll-margin-top: 64px;
+}
+
+@media (min-width: 768px) {
+  .section-band {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .section-hero {
+    padding-top: 3.5rem;
+    padding-bottom: 6.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-band {
+    padding-top: 5.5rem;
+    padding-bottom: 5.5rem;
+  }
+
+  .section-hero {
+    min-height: 90vh;
+    padding-top: 3.5rem;
+    padding-bottom: 7.5rem;
+  }
+}
+
+/* Subtle Scroll Reveal */
+.reveal-ready {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-ready.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Native FAQ Accordion */
+details.acadly-faq summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.acadly-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+details.acadly-faq[open] .faq-icon {
+  transform: rotate(180deg);
+}
+
+/* Mobile-First Swipe Rails & Typography Precision */
+.mobile-tab-rail {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.mobile-tab-rail::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .mobile-tab-rail {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+@media (max-width: 767px) {
+  dialog {
+    max-height: 85dvh;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 639px) {
+  h1 {
+    font-size: clamp(1.85rem, 7.5vw, 2.45rem) !important;
+    line-height: 1.12 !important;
+    word-break: break-word;
+  }
+
+  h2.font-display {
+    font-size: clamp(1.45rem, 6vw, 1.85rem);
+    line-height: 1.18;
+    word-break: break-word;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acadly-ticker-track {
+    animation: none;
+    padding-left: 0;
+    white-space: normal;
+  }
+  main,
+  .reveal-ready,
+  .hero-slide,
+  .hero-slide img,
+  .hero-caption-swap {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

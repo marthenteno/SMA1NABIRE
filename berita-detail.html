@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07201B">
+  <meta name="description" content="Baca kabar dan pengumuman resmi SMA Negeri 1 Nabire (SMANSA NABIRE) - NPSN 60300796">
+  <title>Baca Kabar — SMA Negeri 1 Nabire (SMANSA NABIRE)</title>
+  <link rel="icon" href="https://sman1nabire.sch.id/home/uploads/logo/logo_s.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/academic.css">
+</head>
+<body class="min-h-screen flex flex-col bg-white text-[#07201B]">
+
+  <!-- Top Info Ticker -->
+  <div class="bg-[#051814] text-[#D7E6E0] text-xs acadly-ticker border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 overflow-hidden">
+      <div class="acadly-ticker-track">
+        Selamat datang di Portal Resmi SMA Negeri 1 Nabire (sman1nabire.sch.id) &bull; Pendaftaran &amp; Info Sekolah kini mudah diakses orang tua dan siswa!
+      </div>
+    </div>
+  </div>
+
+  <!-- Clean White Responsive Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#07201B]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="https://sman1nabire.sch.id/home/uploads/logo/logo_s.png" alt="Logo SMANSA NABIRE"
+          class="w-8 h-8 object-contain rounded-full border border-[#07201B]/15 p-0.5 bg-white"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="hidden w-8 h-8 rounded-full bg-[#07201B] text-[#A6F77B] font-readable font-bold text-xs items-center justify-center">S1</div>
+        <span class="font-readable font-bold text-sm sm:text-[15px] tracking-tight text-[#07201B] whitespace-nowrap leading-none">SMANSA NABIRE</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Navigasi Utama">
+        <a href="index.html" class="px-3.5 py-1.5 rounded-full text-[13px] lg:text-sm font-medium text-[#4A5954] hover:text-[#07201B] hover:bg-[#F4F4EA]/70 whitespace-nowrap transition-colors">Beranda</a>
+        <a href="profil.html" class="px-3.5 py-1.5 rounded-full text-[13px] lg:text-sm font-medium text-[#4A5954] hover:text-[#07201B] hover:bg-[#F4F4EA]/70 whitespace-nowrap transition-colors">Profil</a>
+        <a href="ppdb.html" class="px-3.5 py-1.5 rounded-full text-[13px] lg:text-sm font-medium text-[#4A5954] hover:text-[#07201B] hover:bg-[#F4F4EA]/70 whitespace-nowrap transition-colors">PPDB</a>
+        <a href="berita.html" aria-current="page" class="px-3.5 py-1.5 rounded-full text-[13px] lg:text-sm font-semibold text-[#07201B] bg-[#F4F4EA] whitespace-nowrap transition-colors">Berita</a>
+        <a href="kontak.html" class="px-3.5 py-1.5 rounded-full text-[13px] lg:text-sm font-medium text-[#4A5954] hover:text-[#07201B] hover:bg-[#F4F4EA]/70 whitespace-nowrap transition-colors">Kontak</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="openNoticeBtn" aria-label="Buka Pengumuman dan Info Sekolah"
+          class="relative w-10 h-10 rounded-full border border-[#07201B]/12 bg-white hover:bg-[#F4F4EA] inline-flex items-center justify-center text-[#07201B] transition-colors">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+          <span class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-[#EF4444] text-white text-[10px] font-bold flex items-center justify-center">2</span>
+        </button>
+        <a href="ppdb.html" class="hidden md:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#A6F77B] hover:bg-[#8EEB5F] text-[#07201B] text-xs font-bold whitespace-nowrap transition-colors">
+          <span>Daftar PPDB</span>
+        </a>
+        <button type="button" id="mobileMenuBtn" aria-expanded="false" aria-controls="fullscreenNav" aria-label="Buka Menu Navigasi"
+          class="inline-flex md:hidden items-center gap-1.5 px-3.5 h-10 rounded-full bg-[#07201B] text-white text-xs font-semibold transition-colors">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Navigation Overlay -->
+  <div id="fullscreenNav" class="hidden fixed inset-0 z-50 bg-[#07201B] text-white overflow-y-auto" role="dialog" aria-modal="true" aria-label="Menu Navigasi Mobile">
+    <div class="max-w-6xl mx-auto px-5 py-5 min-h-screen flex flex-col justify-between gap-7">
+      <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <a href="index.html" class="flex items-center gap-2.5 min-w-0">
+          <img src="https://sman1nabire.sch.id/home/uploads/logo/logo_s.png" alt="Logo SMANSA NABIRE"
+            class="w-9 h-9 object-contain rounded-full bg-white p-0.5 shrink-0" onerror="this.style.display='none';">
+          <div class="min-w-0">
+            <div class="font-readable font-bold text-sm text-white truncate">SMA Negeri 1 Nabire</div>
+            <div class="text-xs text-[#9DB3AC] truncate">sman1nabire.sch.id &bull; NPSN 60300796</div>
+          </div>
+        </a>
+        <button type="button" id="closeFullscreenNav"
+          class="inline-flex items-center gap-1.5 px-4 h-10 rounded-full bg-white/10 hover:bg-[#A6F77B] hover:text-[#07201B] text-xs font-semibold text-white shrink-0 transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+          <span>Tutup</span>
+        </button>
+      </div>
+
+      <nav class="divide-y divide-white/10 my-auto" aria-label="Daftar Halaman">
+        <a href="index.html" class="py-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <span class="text-xs font-bold text-[#9DB3AC] tabular-nums w-5">01</span>
+            <div>
+              <div class="font-readable text-2xl font-semibold text-[#D7E6E0]">Beranda</div>
+              <div class="text-xs text-[#9DB3AC] mt-0.5">Halaman utama portal sekolah</div>
+            </div>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-5 h-5 text-[#A6F77B] shrink-0"></i>
+        </a>
+        <a href="profil.html" class="py-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <span class="text-xs font-bold text-[#9DB3AC] tabular-nums w-5">02</span>
+            <div>
+              <div class="font-readable text-2xl font-semibold text-[#D7E6E0]">Profil</div>
+              <div class="text-xs text-[#9DB3AC] mt-0.5">Kenal sekolah, visi &amp; misi</div>
+            </div>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-5 h-5 text-[#A6F77B] shrink-0"></i>
+        </a>
+        <a href="ppdb.html" class="py-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <span class="text-xs font-bold text-[#9DB3AC] tabular-nums w-5">03</span>
+            <div>
+              <div class="font-readable text-2xl font-semibold text-[#D7E6E0]">PPDB</div>
+              <div class="text-xs text-[#9DB3AC] mt-0.5">Daftar siswa baru (SPMB)</div>
+            </div>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-5 h-5 text-[#A6F77B] shrink-0"></i>
+        </a>
+        <a href="berita.html" class="py-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <span class="text-xs font-bold text-[#A6F77B] tabular-nums w-5">04</span>
+            <div>
+              <div class="font-readable text-2xl font-semibold text-white">Berita</div>
+              <div class="text-xs text-[#9DB3AC] mt-0.5">Kabar &amp; pengumuman resmi</div>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-[#A6F77B] text-[#07201B] text-xs font-bold shrink-0">Aktif</span>
+        </a>
+        <a href="kontak.html" class="py-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <span class="text-xs font-bold text-[#9DB3AC] tabular-nums w-5">05</span>
+            <div>
+              <div class="font-readable text-2xl font-semibold text-[#D7E6E0]">Kontak</div>
+              <div class="text-xs text-[#9DB3AC] mt-0.5">Tanya sekolah &amp; lokasi</div>
+            </div>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-5 h-5 text-[#A6F77B] shrink-0"></i>
+        </a>
+      </nav>
+
+      <div class="rounded-2xl bg-[#0E3129] border border-white/10 p-5 space-y-3">
+        <div class="text-xs font-semibold text-[#A6F77B]">Sekretariat &amp; Kontak</div>
+        <p class="text-xs text-[#D7E6E0] leading-relaxed">
+          Jl. RE Martadinata, Kel. Nabarua, Kec. Nabire, Papua Tengah 98817
+        </p>
+        <div class="text-xs text-white font-semibold">
+          <a href="tel:+6281343123065" class="underline">+62 813-4312-3065</a> &bull;
+          <a href="mailto:smasatunabire@gmail.com" class="underline">smasatunabire@gmail.com</a>
+        </div>
+        <a href="ppdb.html" class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[#A6F77B] text-[#07201B] text-sm font-bold">
+          <span>Daftar PPDB Sekarang</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main class="flex-1" data-news-detail>
+
+    <!-- ARTICLE HEADER: CLEAN WHITE EDITORIAL MASTHEAD -->
+    <section class="surface-white py-8 sm:py-10 border-b border-[#07201B]/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <nav aria-label="Breadcrumb" class="text-xs font-semibold text-[#4A5954]">
+            <a href="index.html" class="hover:text-[#07201B]">Beranda</a>
+            <span class="mx-1.5">/</span>
+            <a href="berita.html" class="hover:text-[#07201B]">Kabar &amp; Pengumuman</a>
+            <span class="mx-1.5">/</span>
+            <span id="articleBreadcrumb" class="text-[#07201B]">Detail Kabar</span>
+          </nav>
+
+          <a href="berita.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#07201B] hover:text-[#18473C] transition-colors">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Kembali ke Daftar</span>
+          </a>
+        </div>
+
+        <div class="max-w-4xl space-y-3">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold">
+            <span id="articleCategory" class="font-tag text-[#18473C]">Kabar Sekolah</span>
+            <span class="text-[#07201B]/25">&bull;</span>
+            <span id="articleDate" class="text-[#4A5954]">11 Des 2026</span>
+            <span class="text-[#07201B]/25">&bull;</span>
+            <span id="articleAuthor" class="text-[#4A5954]">Oleh Admin</span>
+            <span class="text-[#07201B]/25">&bull;</span>
+            <span id="articleViews" class="text-[#4A5954]">163 dilihat</span>
+          </div>
+
+          <h1 id="articleTitle" class="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-[#07201B] leading-[1.12]">
+            OSIS SMA Negeri 1 Nabire Salurkan Bantuan bagi Pengungsi di Nabire
+          </h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARTICLE BODY + SIDEBAR: WARM CREAM READING SPACE -->
+    <section class="section-band surface-cream">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+        <!-- Main Article Column (8 cols) -->
+        <article class="lg:col-span-8 space-y-6">
+          <!-- Banner Photo -->
+          <div class="rounded-2xl sm:rounded-3xl overflow-hidden border border-[#07201B]/10 bg-white aspect-[16/10]">
+            <img id="articleImage"
+              src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=80"
+              alt="Banner berita SMA Negeri 1 Nabire"
+              class="w-full h-full object-cover">
+          </div>
+
+          <!-- Reading Card -->
+          <div class="rounded-3xl bg-white border border-[#07201B]/10 p-6 sm:p-8 lg:p-10 space-y-6">
+            <div id="articleUrgentBox" class="hidden rounded-2xl bg-[#FEF2F2] border border-[#EF4444]/25 p-4 sm:p-5 text-sm text-[#B91C1C] leading-relaxed">
+              <strong class="font-readable block text-xs uppercase tracking-wider mb-1">Imbauan Penting Sekolah</strong>
+              <span id="articleUrgentText"></span>
+            </div>
+
+            <div id="articleBody" class="space-y-4 text-base sm:text-[17px] text-[#07201B] leading-[1.8]">
+              <p>
+                Pengurus OSIS menyalurkan bantuan hasil penggalangan dana kepada masyarakat terdampak di lokasi pengungsian, sebagai wujud kepedulian sosial dan solidaritas (banner tertanggal 11 Des 2026).
+              </p>
+            </div>
+
+            <!-- Key Official Info Points -->
+            <div class="rounded-2xl bg-[#F4F4EA] border border-[#07201B]/8 p-5 sm:p-6 space-y-3">
+              <div class="font-tag text-xs text-[#18473C]">Ringkasan Informasi Resmi</div>
+              <ul id="articleHighlights" class="space-y-2 text-sm text-[#07201B] leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#07201B] mt-2 shrink-0"></span>
+                  <span>Sumber: Portal Resmi SMA Negeri 1 Nabire (sman1nabire.sch.id)</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Action Row: Share + Tanya Sekolah -->
+            <div class="pt-5 border-t border-[#07201B]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" id="articleShareBtn" data-share-news data-title=""
+                  class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#07201B] hover:bg-[#0E3129] text-white text-xs sm:text-sm font-semibold transition-colors">
+                  <i data-lucide="share-2" class="w-4 h-4 text-[#A6F77B]"></i>
+                  <span>Bagikan Kabar</span>
+                </button>
+                <a href="kontak.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#A6F77B] hover:bg-[#8EEB5F] text-[#07201B] text-xs sm:text-sm font-bold transition-colors">
+                  <span>Tanya Sekolah</span>
+                </a>
+              </div>
+              <a href="berita.html" class="text-xs sm:text-sm font-semibold text-[#4A5954] hover:text-[#07201B] underline">
+                Lihat semua berita
+              </a>
+            </div>
+          </div>
+
+          <!-- Prev / Next Article Navigation -->
+          <div id="articlePrevNext" class="grid sm:grid-cols-2 gap-4"></div>
+        </article>
+
+        <!-- Sidebar Column (4 cols) -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+          <div class="rounded-3xl bg-white border border-[#07201B]/10 p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-[#07201B]/10">
+              <h2 class="font-readable text-lg font-bold text-[#07201B]">Berita Lainnya</h2>
+              <a href="berita.html" class="text-xs font-semibold text-[#18473C] hover:underline">Semua</a>
+            </div>
+            <div id="relatedNewsList" class="divide-y divide-[#07201B]/10"></div>
+          </div>
+
+          <div class="bento-card-dark rounded-3xl p-6 text-white space-y-4">
+            <div class="w-10 h-10 rounded-full bg-[#A6F77B] text-[#07201B] flex items-center justify-center">
+              <i data-lucide="message-square" class="w-4 h-4"></i>
+            </div>
+            <div class="space-y-1.5">
+              <h3 class="font-readable text-lg font-bold text-white">Ada Pertanyaan Terkait Kabar Ini?</h3>
+              <p class="text-xs sm:text-sm text-[#C2D4CE] leading-relaxed">
+                Hubungi guru admin SMA Negeri 1 Nabire untuk informasi lebih lanjut.
+              </p>
+            </div>
+            <div class="flex flex-col gap-2 pt-1">
+              <a href="kontak.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#A6F77B] hover:bg-[#8EEB5F] text-[#07201B] text-xs font-bold transition-colors">
+                <span>Kirim Pesan ke Sekolah</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+              <a href="tel:+6281343123065" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-white/20 hover:border-[#A6F77B] text-white text-xs font-semibold transition-colors">
+                +62 813-4312-3065
+              </a>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Deep Forest Footer -->
+  <footer class="surface-dark border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 grid md:grid-cols-12 gap-8 text-sm text-[#C2D4CE]">
+      <div class="md:col-span-5">
+        <div class="font-display text-xl text-white mb-1">SMA Negeri 1 Nabire</div>
+        <div class="text-xs font-semibold text-[#A6F77B] mb-3">NPSN 60300796 &bull; Akreditasi A</div>
+        <p class="leading-relaxed mb-5">Sekolah Ramah Belajar, Berkarakter, dan Berprestasi di Papua Tengah</p>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <a href="https://www.facebook.com/people/SMA-Negeri-1-Nabire/61578736826971/" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full border border-white/20 hover:bg-[#A6F77B] hover:text-[#07201B] hover:border-[#A6F77B] text-white transition-colors">Facebook</a>
+          <a href="https://www.instagram.com/smansa_nabire/" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full border border-white/20 hover:bg-[#A6F77B] hover:text-[#07201B] hover:border-[#A6F77B] text-white transition-colors">Instagram</a>
+          <a href="https://www.youtube.com/@smansanabire" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full border border-white/20 hover:bg-[#A6F77B] hover:text-[#07201B] hover:border-[#A6F77B] text-white transition-colors">YouTube</a>
+          <a href="https://www.tiktok.com/@smansanabire" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full border border-white/20 hover:bg-[#A6F77B] hover:text-[#07201B] hover:border-[#A6F77B] text-white transition-colors">TikTok</a>
+        </div>
+      </div>
+
+      <div class="md:col-span-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#A6F77B] mb-3">Menu Cepat</div>
+        <ul class="space-y-2.5">
+          <li><a href="profil.html" class="hover:text-white transition-colors">Kenal Sekolah Kami</a></li>
+          <li><a href="ppdb.html" class="hover:text-white transition-colors">Daftar Sekolah (SPMB/PPDB)</a></li>
+          <li><a href="berita.html" class="hover:text-white transition-colors">Kabar &amp; Pengumuman</a></li>
+          <li><a href="kontak.html" class="hover:text-white transition-colors">Tanya Sekolah</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4 space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#A6F77B] mb-3">Kontak &amp; Alamat</div>
+        <p class="leading-relaxed">Jl. RE Martadinata, Kel. Nabarua, Kec. Nabire, Kab. Nabire, Prov. Papua Tengah 98817</p>
+        <p>Telp: <a href="tel:+6281343123065" class="text-white underline">+62 813-4312-3065</a></p>
+        <p>Email: <a href="mailto:smasatunabire@gmail.com" class="text-white underline">smasatunabire@gmail.com</a></p>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#9DB3AC]">
+        <div>&copy; 2026 SMA Negeri 1 Nabire</div>
+        <div>Kunjungan: Hari ini 250 &bull; Total 3.438</div>
+        <div>Dikembangkan oleh MANGUNI.NET</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Panel Pengumuman & Info Sekolah -->
+  <dialog id="noticeDialog" class="p-0 rounded-2xl border border-[#07201B]/15 bg-white max-w-lg w-11/12 backdrop:bg-[#07201B]/60 shadow-2xl">
+    <div class="px-5 sm:px-6 py-4 border-b border-[#07201B]/10 flex items-center justify-between">
+      <h2 class="font-readable text-base sm:text-lg font-bold text-[#07201B]">Pengumuman &amp; Info Sekolah</h2>
+      <button type="button" id="closeNoticeBtn" class="text-xs font-semibold text-[#4A5954] hover:text-[#07201B]">Tutup</button>
+    </div>
+    <div class="p-5 sm:p-6 space-y-4">
+      <div class="rounded-xl border border-[#EF4444]/25 bg-[#FEF2F2] p-4">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="font-bold uppercase tracking-wide text-[#B91C1C]">Penting</span>
+          <span class="text-[#B91C1C]">06 Desember 2026</span>
+        </div>
+        <h3 class="font-semibold text-sm text-[#B91C1C] mb-1">Informasi Lingkungan Sekolah Terkait Situasi Keamanan</h3>
+        <p class="text-xs text-[#B91C1C]/90 leading-relaxed mb-2">
+          Pihak sekolah mengimbau seluruh siswa, guru, tenaga kependidikan, serta orang tua/wali untuk membatasi aktivitas dan meningkatkan kewaspadaan.
+        </p>
+        <a href="berita-detail.html?slug=keamanan" class="text-xs font-semibold text-[#B91C1C] underline">Baca Berita Terkait &rarr;</a>
+      </div>
+
+      <div class="rounded-xl border border-[#07201B]/15 bg-[#F4F4EA] p-4">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="font-bold uppercase tracking-wide text-[#18473C]">Info Biasa</span>
+          <span class="text-[#4A5954]">05 Desember 2026</span>
+        </div>
+        <h3 class="font-semibold text-sm text-[#07201B] mb-1">Portal Resmi Sekolah</h3>
+        <p class="text-xs text-[#4A5954] leading-relaxed mb-2">
+          Orang tua dan siswa dapat memantau pengumuman terbaru lewat tombol lonceng di pojok kanan atas.
+        </p>
+        <a href="berita-detail.html?slug=portal-baru" class="text-xs font-semibold text-[#07201B] underline">Baca Berita Terkait &rarr;</a>
+      </div>
+    </div>
+    <div class="px-5 sm:px-6 py-3.5 border-t border-[#07201B]/10 flex items-center justify-between gap-2 bg-[#F4F4EA] rounded-b-2xl">
+      <button type="button" id="dontShowNoticeBtn" class="px-4 py-2 rounded-full border border-[#07201B]/15 bg-white text-xs font-semibold text-[#07201B] hover:border-[#07201B]">Jangan Tampilkan Lagi</button>
+      <button type="button" onclick="document.getElementById('noticeDialog').close()" class="px-5 py-2 rounded-full bg-[#07201B] text-white text-xs font-semibold hover:bg-[#0E3129]">Tutup</button>
+    </div>
+  </dialog>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>
