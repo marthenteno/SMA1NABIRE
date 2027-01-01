@@ -1,6 +1,62 @@
 (function () {
   const DISMISS_KEY = 'smansa_notice_dismissed_v2026_12';
   const CHECKLIST_KEY = 'smansa_ppdb_checklist_v1';
+  const THEME_KEY = 'smansa_theme';
+
+  function applyThemeState(theme) {
+    const mode = theme === 'dark' ? 'dark' : 'light';
+    const isDark = mode === 'dark';
+    document.documentElement.setAttribute('data-theme', mode);
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', isDark ? '#060D1F' : '#0B1F4B');
+    }
+
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      btn.setAttribute('aria-label', isDark ? 'Aktifkan Mode Terang' : 'Aktifkan Mode Gelap');
+      btn.setAttribute('title', isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap');
+    });
+
+    document.querySelectorAll('[data-theme-label]').forEach(function (el) {
+      el.textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+    });
+
+    document.querySelectorAll('[data-theme-badge]').forEach(function (el) {
+      el.textContent = isDark ? 'Mode Gelap' : 'Mode Terang';
+    });
+  }
+
+  function initThemeToggle() {
+    let current = document.documentElement.getAttribute('data-theme');
+    if (current !== 'dark' && current !== 'light') {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        current = (saved === 'dark' || saved === 'light') ? saved : 'light';
+      } catch (e) {
+        current = 'light';
+      }
+    }
+    applyThemeState(current);
+
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const now = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = now === 'dark' ? 'light' : 'dark';
+        try {
+          localStorage.setItem(THEME_KEY, next);
+        } catch (e) {}
+        applyThemeState(next);
+      });
+    });
+
+    window.addEventListener('storage', function (e) {
+      if (e.key === THEME_KEY && (e.newValue === 'dark' || e.newValue === 'light')) {
+        applyThemeState(e.newValue);
+      }
+    });
+  }
 
   function initIcons() {
     if (typeof lucide !== 'undefined' && lucide.createIcons) {
@@ -448,11 +504,11 @@
           count++;
           state.push(idx);
           if (label) {
-            label.classList.add('bg-[#FFFBEB]', 'border-[#F5B800]');
+            label.classList.add('bg-[#EFF5FF]', 'border-[#1D4ED8]');
             label.classList.remove('bg-white', 'border-[#0B1F4B]/10');
           }
         } else if (label) {
-          label.classList.remove('bg-[#FFFBEB]', 'border-[#F5B800]');
+          label.classList.remove('bg-[#EFF5FF]', 'border-[#1D4ED8]');
           label.classList.add('bg-white', 'border-[#0B1F4B]/10');
         }
       });
@@ -494,7 +550,7 @@
       const peran = document.getElementById('inputPeran').value;
       const topik = document.getElementById('inputTopik').value.trim();
 
-      feedback.className = 'mb-5 p-4 rounded-xl bg-[#FFFBEB] border border-[#F5B800]/55 text-[#0B1F4B]';
+      feedback.className = 'mb-5 p-4 rounded-xl bg-[#EFF5FF] border border-[#1D4ED8]/35 text-[#0B1F4B]';
       feedback.innerHTML =
         '<p class="font-semibold text-[#0B1F4B]">Pesan Anda telah dicatat.</p>' +
         '<p class="text-sm text-[#0B1F4B]/85 mt-1">Terima kasih, ' +
@@ -675,6 +731,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    initThemeToggle();
     initMobileMenu();
     initNoticeModal();
     initNewsFilters();
