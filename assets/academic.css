@@ -1,27 +1,37 @@
 :root {
-  /* Cakrawala Academic System: Deep Navy + Royal Blue + Gold + Crisp Ivory-Slate */
-  --navy-950: #040D29;
-  --navy-900: #06123A;
-  --navy-800: #0B2A6F;
-  --blue-600: #1E5BD8;
-  --sky-300: #6FBDF2;
+  /* SMANSA Nabire Tri-Color Precision System: Crimson Red + Academic Gold + Royal Blue */
+  --blue-950: #071638;
+  --blue-900: #0B1F4B;
+  --blue-800: #13347A;
+  --blue-600: #1D4ED8;
+  --blue-100: #DBEAFE;
+  --blue-50: #EFF5FF;
 
-  --gold-400: #F2B705;
-  --gold-300: #FFD03B;
-  --gold-100: #FFF6D6;
+  --red-800: #991B1B;
+  --red-700: #A61622;
+  --red-600: #C81E2B;
+  --red-100: #FEE2E2;
+  --red-50: #FEF2F2;
 
-  --canvas-100: #F4F6FB;
-  --canvas-200: #E6ECF5;
+  --yellow-800: #925700;
+  --yellow-500: #E5A800;
+  --yellow-400: #F5B800;
+  --yellow-300: #FFCC29;
+  --yellow-100: #FEF3C7;
+  --yellow-50: #FFFBEB;
+
+  --canvas-100: #F6F8FC;
+  --canvas-200: #E8EEF7;
   --surface-white: #FFFFFF;
 
-  --ink-900: #06123A;
+  --ink-900: #0B1F4B;
   --ink-600: #475569;
   --ink-muted: #64748B;
 
   /* Semantic Accents */
   --danger-bg: #FEF2F2;
   --danger-text: #B91C1C;
-  --danger-border: rgba(239, 68, 68, 0.25);
+  --danger-border: rgba(200, 30, 43, 0.22);
 }
 
 html {
@@ -36,7 +46,7 @@ body {
   letter-spacing: 0;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: rgba(242, 183, 5, 0.26);
+  -webkit-tap-highlight-color: rgba(245, 184, 0, 0.26);
 }
 
 input,
@@ -81,28 +91,40 @@ h3, h4 {
 }
 
 h1 {
-  line-height: 1.08;
+  line-height: 1.15;
   letter-spacing: -0.025em;
+}
+
+/* Precision Architectural Tri-Color Identity Stripe (Red · Yellow · Blue) */
+.tricolor-bar {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--red-600) 0%,
+    var(--red-600) 34%,
+    var(--yellow-400) 34%,
+    var(--yellow-400) 64%,
+    var(--blue-600) 64%,
+    var(--blue-600) 100%
+  );
 }
 
 /* Core Unified Surfaces */
 .surface-dark {
-  background-color: var(--navy-900);
+  background-color: var(--blue-900);
   color: #FFFFFF;
 }
 
-/* Custom Cakrawala Hero Surface (index.html Hero Only — Preserved Verbatim) */
+/* Refined Tri-Color Hero Surface (Deep Royal Blue + Controlled Crimson-Gold Horizon) */
 .hero-aurora-surface {
-  background-color: #06123A;
-  background: radial-gradient(
-    ellipse 150% 100% at 50% 0%,
-    #06123A 45%,
-    #0B2A6F 60%,
-    #1E5BD8 74%,
-    #6FBDF2 85%,
-    #FFF0C2 92%,
-    #F2B705 100%
-  );
+  position: relative;
+  background-color: var(--blue-900);
+  background-image:
+    radial-gradient(ellipse 62% 48% at 86% 104%, rgba(245, 184, 0, 0.34) 0%, rgba(200, 30, 43, 0.22) 48%, transparent 78%),
+    radial-gradient(ellipse 56% 52% at 14% 96%, rgba(29, 78, 216, 0.44) 0%, transparent 74%),
+    radial-gradient(ellipse 75% 65% at 50% 0%, rgba(19, 52, 122, 0.55) 0%, transparent 72%),
+    linear-gradient(165deg, #071638 0%, #0B1F4B 52%, #13347A 100%);
   color: #FFFFFF;
 }
 
@@ -118,30 +140,31 @@ h1 {
 
 .surface-lime,
 .surface-accent {
-  background: linear-gradient(135deg, #F2B705 0%, #FFD03B 100%);
-  color: var(--navy-900);
+  background: linear-gradient(135deg, #F5B800 0%, #FFCC29 100%);
+  color: var(--blue-900);
 }
 
 .bento-card {
-  border: 1px solid rgba(6, 18, 58, 0.09);
+  border: 1px solid rgba(11, 31, 75, 0.09);
+  box-shadow: 0 1px 2px rgba(11, 31, 75, 0.04);
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.24s ease;
 }
 
 .bento-card:hover {
-  border-color: rgba(30, 91, 216, 0.28);
-  box-shadow: 0 20px 40px -24px rgba(6, 18, 58, 0.18);
+  border-color: rgba(29, 78, 216, 0.24);
+  box-shadow: 0 18px 36px -22px rgba(11, 31, 75, 0.18);
   transform: translateY(-2px);
 }
 
 .bento-card-dark {
-  background-color: var(--navy-900);
+  background: linear-gradient(160deg, var(--blue-900) 0%, var(--blue-950) 100%);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* Focus Ring */
 input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(30, 91, 216, 0.35);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.32);
 }
 
 /* Top Marquee Ticker */
@@ -176,7 +199,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
   position: relative;
   overflow: hidden;
   border-radius: 1.5rem;
-  background-color: var(--navy-800);
+  background-color: var(--blue-800);
 }
 
 .hero-slide {
@@ -250,7 +273,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
   left: 0;
   height: 3px;
   width: 0%;
-  background: linear-gradient(90deg, #F2B705 0%, #6FBDF2 55%, #1E5BD8 100%);
+  background: linear-gradient(90deg, #C81E2B 0%, #F5B800 50%, #1D4ED8 100%);
   z-index: 9999;
   pointer-events: none;
   transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;

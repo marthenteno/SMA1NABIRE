@@ -130,12 +130,12 @@
         const filter = btn.getAttribute('data-news-filter');
 
         buttons.forEach(function (b) {
-          b.classList.remove('bg-[#06123A]', 'text-white', 'border-[#06123A]', 'font-semibold');
-          b.classList.add('bg-white', 'text-[#06123A]', 'border-[#06123A]/15', 'font-medium');
+          b.classList.remove('bg-[#0B1F4B]', 'text-white', 'border-[#0B1F4B]', 'font-semibold');
+          b.classList.add('bg-white', 'text-[#0B1F4B]', 'border-[#0B1F4B]/15', 'font-medium');
           b.setAttribute('aria-pressed', 'false');
         });
-        btn.classList.remove('bg-white', 'text-[#06123A]', 'border-[#06123A]/15', 'font-medium');
-        btn.classList.add('bg-[#06123A]', 'text-white', 'border-[#06123A]', 'font-semibold');
+        btn.classList.remove('bg-white', 'text-[#0B1F4B]', 'border-[#0B1F4B]/15', 'font-medium');
+        btn.classList.add('bg-[#0B1F4B]', 'text-white', 'border-[#0B1F4B]', 'font-semibold');
         btn.setAttribute('aria-pressed', 'true');
 
         let visible = 0;
@@ -335,8 +335,8 @@
     if (categoryEl) {
       categoryEl.textContent = article.category;
       if (article.urgent) {
-        categoryEl.classList.remove('text-[#1E5BD8]');
-        categoryEl.classList.add('text-[#B91C1C]');
+        categoryEl.classList.remove('text-[#1D4ED8]');
+        categoryEl.classList.add('text-[#C81E2B]');
       }
     }
     if (dateEl) dateEl.textContent = article.date;
@@ -370,7 +370,7 @@
         .map(function (h) {
           return (
             '<li class="flex items-start gap-2.5">' +
-            '<span class="w-1.5 h-1.5 rounded-full bg-[#1E5BD8] mt-2 shrink-0"></span>' +
+            '<span class="w-1.5 h-1.5 rounded-full bg-[#C81E2B] mt-2 shrink-0"></span>' +
             '<span>' + escapeHtml(h) + '</span>' +
             '</li>'
           );
@@ -391,8 +391,8 @@
         .map(function (item) {
           return (
             '<a href="berita-detail.html?slug=' + encodeURIComponent(item.slug) + '" class="group block py-3.5 first:pt-1 last:pb-1">' +
-            '<div class="text-[11px] font-bold uppercase tracking-wider text-[#1E5BD8]">' + escapeHtml(item.category) + ' &bull; ' + escapeHtml(item.views) + '</div>' +
-            '<div class="font-readable text-sm font-bold text-[#06123A] group-hover:text-[#1E5BD8] leading-snug mt-1">' + escapeHtml(item.title) + '</div>' +
+            '<div class="text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8]">' + escapeHtml(item.category) + ' &bull; ' + escapeHtml(item.views) + '</div>' +
+            '<div class="font-readable text-sm font-bold text-[#0B1F4B] group-hover:text-[#C81E2B] leading-snug mt-1">' + escapeHtml(item.title) + '</div>' +
             '</a>'
           );
         })
@@ -408,7 +408,7 @@
         html +=
           '<a href="berita-detail.html?slug=' + encodeURIComponent(prevArticle.slug) + '" class="bento-card rounded-2xl bg-white p-5 block">' +
           '<div class="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">&larr; Sebelumnya</div>' +
-          '<div class="font-readable text-sm font-bold text-[#06123A] leading-snug mt-1">' + escapeHtml(prevArticle.title) + '</div>' +
+          '<div class="font-readable text-sm font-bold text-[#0B1F4B] leading-snug mt-1">' + escapeHtml(prevArticle.title) + '</div>' +
           '</a>';
       } else {
         html += '<div></div>';
@@ -418,7 +418,7 @@
         html +=
           '<a href="berita-detail.html?slug=' + encodeURIComponent(nextArticle.slug) + '" class="bento-card rounded-2xl bg-white p-5 block sm:text-right">' +
           '<div class="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">Berikutnya &rarr;</div>' +
-          '<div class="font-readable text-sm font-bold text-[#06123A] leading-snug mt-1">' + escapeHtml(nextArticle.title) + '</div>' +
+          '<div class="font-readable text-sm font-bold text-[#0B1F4B] leading-snug mt-1">' + escapeHtml(nextArticle.title) + '</div>' +
           '</a>';
       }
 
@@ -448,12 +448,12 @@
           count++;
           state.push(idx);
           if (label) {
-            label.classList.add('bg-[#FFF6D6]', 'border-[#F2B705]');
-            label.classList.remove('bg-white', 'border-[#06123A]/10');
+            label.classList.add('bg-[#FFFBEB]', 'border-[#F5B800]');
+            label.classList.remove('bg-white', 'border-[#0B1F4B]/10');
           }
         } else if (label) {
-          label.classList.remove('bg-[#FFF6D6]', 'border-[#F2B705]');
-          label.classList.add('bg-white', 'border-[#06123A]/10');
+          label.classList.remove('bg-[#FFFBEB]', 'border-[#F5B800]');
+          label.classList.add('bg-white', 'border-[#0B1F4B]/10');
         }
       });
 
@@ -494,10 +494,10 @@
       const peran = document.getElementById('inputPeran').value;
       const topik = document.getElementById('inputTopik').value.trim();
 
-      feedback.className = 'mb-5 p-4 rounded-xl bg-[#FFF6D6] border border-[#F2B705]/45 text-[#06123A]';
+      feedback.className = 'mb-5 p-4 rounded-xl bg-[#FFFBEB] border border-[#F5B800]/55 text-[#0B1F4B]';
       feedback.innerHTML =
-        '<p class="font-semibold text-[#06123A]">Pesan Anda telah dicatat.</p>' +
-        '<p class="text-sm text-[#06123A]/85 mt-1">Terima kasih, ' +
+        '<p class="font-semibold text-[#0B1F4B]">Pesan Anda telah dicatat.</p>' +
+        '<p class="text-sm text-[#0B1F4B]/85 mt-1">Terima kasih, ' +
         escapeHtml(nama) +
         ' (' +
         escapeHtml(peran) +
